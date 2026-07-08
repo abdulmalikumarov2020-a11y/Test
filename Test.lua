@@ -1,247 +1,223 @@
-local UserInputService = game:GetService("UserInputService")
-local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
 local Players = game:GetService("Players")
-local LocalPlayer = Players.LocalPlayer
+local LP = Players.LocalPlayer
+local TweenService = game:GetService("TweenService")
 
-local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "BeautifulCleanMenu"
-ScreenGui.ResetOnSpawn = false
-ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+local sg = Instance.new("ScreenGui", game.CoreGui)
+sg.Name = "DeltaPremiumMenu"
+sg.ResetOnSpawn = false
 
-local MainFrame = Instance.new("Frame")
-local FrameCorner = Instance.new("UICorner")
-local Stroke = Instance.new("UIStroke")
-local TopBar = Instance.new("Frame")
-local TopBarCorner = Instance.new("UICorner")
-local Title = Instance.new("TextLabel")
-local CloseBtn = Instance.new("TextButton")
-local CloseBtnCorner = Instance.new("UICorner")
-local ResizeBtn = Instance.new("ImageButton")
-local Sidebar = Instance.new("Frame")
-local SidebarCorner = Instance.new("UICorner")
-local TabBtn = Instance.new("TextButton")
-local TabBtnCorner = Instance.new("UICorner")
-local ContentFrame = Instance.new("Frame")
-local ContentLayout = Instance.new("UIListLayout")
+local main = Instance.new("Frame", sg)
+main.Size = UDim2.new(0, 380, 0, 240)
+main.Position = UDim2.new(0.35, 0, 0.35, 0)
+main.BackgroundColor3 = Color3.fromRGB(20, 20, 22)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
 
-MainFrame.Size = UDim2.new(0, 400, 0, 250)
-MainFrame.Position = UDim2.new(0.5, -200, 0.5, -125)
-MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
-MainFrame.BorderSizePixel = 0
-MainFrame.Active = true
-MainFrame.Draggable = true
-MainFrame.Parent = ScreenGui
+local corner = Instance.new("UICorner", main)
+corner.CornerRadius = UDim.new(0, 8)
 
-FrameCorner.CornerRadius = UDim.new(0, 12)
-FrameCorner.Parent = MainFrame
+local topBar = Instance.new("Frame", main)
+topBar.Size = UDim2.new(1, 0, 0, 35)
+topBar.BackgroundColor3 = Color3.fromRGB(28, 28, 30)
+topBar.BorderSizePixel = 0
 
-Stroke.Color = Color3.fromRGB(85, 85, 110)
-Stroke.Thickness = 2
-Stroke.Parent = MainFrame
+local topCorner = Instance.new("UICorner", topBar)
+topCorner.CornerRadius = UDim.new(0, 8)
 
-TopBar.Size = UDim2.new(1, 0, 0, 35)
-TopBar.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
-TopBar.BorderSizePixel = 0
-TopBar.Parent = MainFrame
+local title = Instance.new("TextLabel", topBar)
+title.Size = UDim2.new(0.5, 0, 1, 0)
+title.Position = UDim2.new(0.04, 0, 0, 0)
+title.Text = "DELTA HUB"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 14
+title.Font = Enum.Font.GothamBold
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.BackgroundTransparency = 1
 
-TopBarCorner.CornerRadius = UDim.new(0, 12)
-TopBarCorner.Parent = TopBar
+local closeBtn = Instance.new("TextButton", topBar)
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(0.9, 0, 0.08, 0)
+closeBtn.Text = "_"
+closeBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
+closeBtn.TextSize = 18
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.BackgroundTransparency = 1
 
-Title.Size = UDim2.new(1, -40, 1, 0)
-Title.Position = UDim2.new(0, 12, 0, 0)
-Title.BackgroundTransparency = 1
-Title.Text = "Premium Menu"
-Title.TextColor3 = Color3.fromRGB(255, 255, 255)
-Title.TextSize = 15
-Title.Font = Enum.Font.GothamBold
-Title.TextXAlignment = Enum.TextXAlignment.Left
-Title.Parent = TopBar
+local openBtn = Instance.new("TextButton", sg)
+openBtn.Size = UDim2.new(0, 45, 0, 45)
+openBtn.Position = UDim2.new(0.02, 0, 0.2, 0)
+openBtn.BackgroundColor3 = Color3.fromRGB(28, 28, 30)
+openBtn.Text = "D"
+openBtn.TextColor3 = Color3.fromRGB(0, 160, 255)
+openBtn.TextSize = 20
+openBtn.Font = Enum.Font.GothamBold
+openBtn.Visible = false
+Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 10)
+Instance.new("UIStroke", openBtn).Color = Color3.fromRGB(0, 160, 255)
 
-CloseBtn.Size = UDim2.new(0, 22, 0, 22)
-CloseBtn.Position = UDim2.new(1, -28, 0, 6.5)
-CloseBtn.BackgroundColor3 = Color3.fromRGB(230, 60, 60)
-CloseBtn.Text = "-"
-CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-CloseBtn.TextSize = 16
-CloseBtn.Font = Enum.Font.GothamBold
-CloseBtn.Parent = TopBar
+local sidebar = Instance.new("Frame", main)
+sidebar.Size = UDim2.new(0, 100, 0, 205)
+sidebar.Position = UDim2.new(0, 0, 0, 35)
+sidebar.BackgroundColor3 = Color3.fromRGB(24, 24, 26)
+sidebar.BorderSizePixel = 0
 
-CloseBtnCorner.CornerRadius = UDim.new(0, 6)
-CloseBtnCorner.Parent = CloseBtn
+local playerTabBtn = Instance.new("TextButton", sidebar)
+playerTabBtn.Size = UDim2.new(0.9, 0, 0, 35)
+playerTabBtn.Position = UDim2.new(0.05, 0, 0.05, 0)
+playerTabBtn.BackgroundColor3 = Color3.fromRGB(35, 35, 38)
+playerTabBtn.Text = "Player"
+playerTabBtn.TextColor3 = Color3.fromRGB(0, 160, 255)
+playerTabBtn.TextSize = 14
+playerTabBtn.Font = Enum.Font.GothamMedium
+Instance.new("UICorner", playerTabBtn).CornerRadius = UDim.new(0, 6)
 
-ResizeBtn.Size = UDim2.new(0, 16, 0, 16)
-ResizeBtn.Position = UDim2.new(1, -16, 1, -16)
-ResizeBtn.BackgroundTransparency = 1
-ResizeBtn.Image = "rbxassetid://6031265889"
-ResizeBtn.ImageColor3 = Color3.fromRGB(150, 150, 150)
-ResizeBtn.ZIndex = 5
-ResizeBtn.Parent = MainFrame
+local container = Instance.new("Frame", main)
+container.Size = UDim2.new(0, 270, 0, 195)
+container.Position = UDim2.new(0, 105, 0, 40)
+container.BackgroundTransparency = 1
 
-local OpenBtn = Instance.new("TextButton")
-local OpenCorner = Instance.new("UICorner")
-local OpenStroke = Instance.new("UIStroke")
+local function createSlider(name, min, max, default, pos, callback)
+    local label = Instance.new("TextLabel", container)
+    label.Size = UDim2.new(0.9, 0, 0, 20)
+    label.Position = pos
+    label.Text = name .. ": " .. default
+    label.TextColor3 = Color3.fromRGB(200, 200, 200)
+    label.TextSize = 12
+    label.Font = Enum.Font.Gotham
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.BackgroundTransparency = 1
 
-OpenBtn.Size = UDim2.new(0, 55, 0, 55)
-OpenBtn.Position = UDim2.new(0, 15, 0.4, 0)
-OpenBtn.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
-OpenBtn.Text = "Open"
-OpenBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-OpenBtn.TextSize = 14
-OpenBtn.Font = Enum.Font.GothamBold
-OpenBtn.Visible = false
-OpenBtn.Parent = ScreenGui
+    local bg = Instance.new("Frame", container)
+    bg.Size = UDim2.new(0.9, 0, 0, 8)
+    bg.Position = pos + UDim2.new(0, 0, 0, 22)
+    bg.BackgroundColor3 = Color3.fromRGB(45, 45, 48)
+    Instance.new("UICorner", bg).CornerRadius = UDim.new(0, 4)
 
-OpenCorner.CornerRadius = UDim.new(0, 50)
-OpenCorner.Parent = OpenBtn
-OpenStroke.Color = Color3.fromRGB(85, 85, 110)
-OpenStroke.Thickness = 2
-OpenStroke.Parent = OpenBtn
+    local fill = Instance.new("Frame", bg)
+    fill.Size = UDim2.new((default - min) / (max - min), 0, 1, 0)
+    fill.BackgroundColor3 = Color3.fromRGB(0, 160, 255)
+    Instance.new("UICorner", fill).CornerRadius = UDim.new(0, 4)
 
-Sidebar.Size = UDim2.new(0, 100, 1, -35)
-Sidebar.Position = UDim2.new(0, 0, 0, 35)
-Sidebar.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
-Sidebar.BorderSizePixel = 0
-Sidebar.Parent = MainFrame
+    local trigger = Instance.new("TextButton", bg)
+    trigger.Size = UDim2.new(1, 0, 1, 0)
+    trigger.BackgroundTransparency = 1
+    trigger.Text = ""
 
-SidebarCorner.CornerRadius = UDim.new(0, 12)
-SidebarCorner.Parent = Sidebar
-
-TabBtn.Size = UDim2.new(0, 90, 0, 35)
-TabBtn.Position = UDim2.new(0, 5, 0, 10)
-TabBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 85)
-TabBtn.Text = "Player"
-TabBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-TabBtn.TextSize = 14
-TabBtn.Font = Enum.Font.GothamBold
-TabBtn.Parent = Sidebar
-
-TabBtnCorner.CornerRadius = UDim.new(0, 8)
-TabBtnCorner.Parent = TabBtn
-
-ContentFrame.Size = UDim2.new(1, -115, 1, -45)
-ContentFrame.Position = UDim2.new(0, 110, 0, 40)
-ContentFrame.BackgroundTransparency = 1
-ContentFrame.Parent = MainFrame
-
-ContentLayout.Padding = UDim.new(0, 12)
-ContentLayout.SortOrder = Enum.SortOrder.LayoutOrder
-ContentLayout.Parent = ContentFrame
-
-local function CreateUIPreviewSlider(name, min, max, startVal)
-    local SliderFrame = Instance.new("Frame")
-    local SliderTitle = Instance.new("TextLabel")
-    local SliderBar = Instance.new("Frame")
-    local SliderInner = Instance.new("Frame")
-    local SliderValue = Instance.new("TextLabel")
-    local SliderCorner = Instance.new("UICorner")
-    local InnerCorner = Instance.new("UICorner")
-
-    SliderFrame.Size = UDim2.new(1, 0, 0, 45)
-    SliderFrame.BackgroundTransparency = 1
-    SliderFrame.Parent = ContentFrame
-
-    SliderTitle.Size = UDim2.new(0, 120, 0, 20)
-    SliderTitle.BackgroundTransparency = 1
-    SliderTitle.Text = name
-    SliderTitle.TextColor3 = Color3.fromRGB(215, 215, 215)
-    SliderTitle.TextSize = 14
-    SliderTitle.Font = Enum.Font.Gotham
-    SliderTitle.TextXAlignment = Enum.TextXAlignment.Left
-    SliderTitle.Parent = SliderFrame
-
-    SliderValue.Size = UDim2.new(1, -125, 0, 20)
-    SliderValue.Position = UDim2.new(0, 125, 0, 0)
-    SliderValue.BackgroundTransparency = 1
-    SliderValue.Text = tostring(startVal)
-    SliderValue.TextColor3 = Color3.fromRGB(255, 255, 255)
-    SliderValue.TextSize = 14
-    SliderValue.Font = Enum.Font.GothamBold
-    SliderValue.TextXAlignment = Enum.TextXAlignment.Right
-    SliderValue.Parent = SliderFrame
-
-    SliderBar.Size = UDim2.new(1, 0, 0, 6)
-    SliderBar.Position = UDim2.new(0, 0, 0, 26)
-    SliderBar.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
-    SliderBar.BorderSizePixel = 0
-    SliderBar.Parent = SliderFrame
-
-    SliderCorner.CornerRadius = UDim.new(0, 4)
-    SliderCorner.Parent = SliderBar
-
-    SliderInner.Size = UDim2.new((startVal - min) / (max - min), 0, 1, 0)
-    SliderInner.BackgroundColor3 = Color3.fromRGB(90, 90, 230)
-    SliderInner.BorderSizePixel = 0
-    SliderInner.Parent = SliderBar
-
-    InnerCorner.CornerRadius = UDim.new(0, 4)
-    InnerCorner.Parent = SliderInner
-
-    local isDragging = false
-
-    local function updateSlider(input)
-        local pct = math.clamp((input.Position.X - SliderBar.AbsolutePosition.X) / SliderBar.AbsoluteSize.X, 0, 1)
-        local val = math.floor(min + (max - min) * pct)
-        SliderValue.Text = tostring(val)
-        TweenService:Create(SliderInner, TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Size = UDim2.new(pct, 0, 1, 0)}):Play()
+    local function update(input)
+        local ratio = math.clamp((input.Position.X - bg.AbsolutePosition.X) / bg.AbsoluteSize.X, 0, 1)
+        local value = math.floor(min + (ratio * (max - min)))
+        fill.Size = UDim2.new(ratio, 0, 1, 0)
+        label.Text = name .. ": " .. value
+        callback(value)
     end
 
-    SliderBar.InputBegan:Connect(function(input)
+    local dragging = false
+    trigger.InputBegan:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-            isDragging = true
-            updateSlider(input)
+            dragging = true
+            update(input)
         end
     end)
 
-    UserInputService.InputChanged:Connect(function(input)
-        if isDragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-            updateSlider(input)
+    UIS.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = false
         end
     end)
 
-    UserInputService.InputEnded:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-            isDragging = false
+    UIS.InputChanged:Connect(function(input)
+        if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            update(input)
         end
     end)
 end
 
-CreateUIPreviewSlider("Speed Config", 16, 150, 16)
-CreateUIPreviewSlider("Jump Config", 50, 300, 50)
+local function createToggle(name, pos, callback)
+    local label = Instance.new("TextLabel", container)
+    label.Size = UDim2.new(0.6, 0, 0, 25)
+    label.Position = pos
+    label.Text = name
+    label.TextColor3 = Color3.fromRGB(200, 200, 200)
+    label.TextSize = 13
+    label.Font = Enum.Font.Gotham
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    label.BackgroundTransparency = 1
 
-CloseBtn.MouseButton1Click:Connect(function()
-    MainFrame:TweenSize(UDim2.new(0, 0, 0, 0), Enum.EasingDirection.Out, Enum.EasingStyle.Quart, 0.25, true, function()
-        MainFrame.Visible = false
-        OpenBtn.Visible = true
+    local btn = Instance.new("TextButton", container)
+    btn.Size = UDim2.new(0, 40, 0, 20)
+    btn.Position = pos + UDim2.new(0.65, 0, 0, 2)
+    btn.BackgroundColor3 = Color3.fromRGB(50, 50, 55)
+    btn.Text = ""
+    local btnCorner = Instance.new("UICorner", btn)
+    btnCorner.CornerRadius = UDim.new(0, 10)
+
+    local circle = Instance.new("Frame", btn)
+    circle.Size = UDim2.new(0, 16, 0, 16)
+    circle.Position = UDim2.new(0, 2, 0, 2)
+    circle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    Instance.new("UICorner", circle).CornerRadius = UDim.new(0, 8)
+
+    local state = false
+    btn.MouseButton1Click:Connect(function()
+        state = not state
+        local targetPos = state and UDim2.new(0, 22, 0, 2) or UDim2.new(0, 2, 0, 2)
+        local targetColor = state and Color3.fromRGB(0, 160, 255) or Color3.fromRGB(50, 50, 55)
+        
+        TweenService:Create(circle, TweenInfo.new(0.15), {Position = targetPos}):Play()
+        TweenService:Create(btn, TweenInfo.new(0.15), {BackgroundColor3 = targetColor}):Play()
+        
+        callback(state)
     end)
-end)
+end
 
-OpenBtn.MouseButton1Click:Connect(function()
-    OpenBtn.Visible = false
-    MainFrame.Visible = true
-    MainFrame:TweenSize(UDim2.new(0, 400, 0, 250), Enum.EasingDirection.Out, Enum.EasingStyle.Quart, 0.25, true)
-end)
+local cfg = {ws = 16, jp = 50, anim = false}
+local animTrack = nil
+local animObj = Instance.new("Animation")
+animObj.AnimationId = "rbxassetid://257326670"
 
-local resizegoing = false
-ResizeBtn.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        resizegoing = true
+local function getH()
+    return LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
+end
+
+local function loop()
+    local h = getH()
+    if h then
+        h.WalkSpeed = cfg.ws
+        h.UseJumpPower = true
+        h.JumpPower = cfg.jp
     end
-end)
+end
 
-UserInputService.InputChanged:Connect(function(input)
-    if resizegoing and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-        local mousePos = input.Position
-        local newWidth = math.clamp(mousePos.X - MainFrame.AbsolutePosition.X, 280, 550)
-        local newHeight = math.clamp(mousePos.Y - MainFrame.AbsolutePosition.Y, 180, 450)
-        MainFrame.Size = UDim2.new(0, newWidth, 0, newHeight)
+game:GetService("RunService").Heartbeat:Connect(loop)
+
+local function setupAnim(c)
+    local h = c:WaitForChild("Humanoid", 5)
+    if h then
+        local animator = h:WaitForChild("Animator", 5)
+        if animator then
+            animTrack = animator:LoadAnimation(animObj)
+            h.Jumping:Connect(function()
+                if cfg.anim and animTrack then animTrack:Play() end
+            end)
+        end
     end
+end
+
+if LP.Character then setupAnim(LP.Character) end
+LP.CharacterAdded:Connect(setupAnim)
+
+createSlider("Скорость бега", 16, 250, 16, UDim2.new(0, 5, 0, 10), function(v) cfg.ws = v end)
+createSlider("Высота прыжка", 50, 300, 50, UDim2.new(0, 5, 0, 55), function(v) cfg.jp = v end)
+createToggle("Анимация сальто", UDim2.new(0, 5, 0, 110), function(v) cfg.anim = v end)
+
+closeBtn.MouseButton1Click:Connect(function()
+    main.Visible = false
+    openBtn.Visible = true
 end)
 
-UserInputService.InputEnded:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-        resizegoing = false
-    end
+openBtn.MouseButton1Click:Connect(function()
+    openBtn.Visible = false
+    main.Visible = true
 end)
-
-OpenBtn.Draggable = true
