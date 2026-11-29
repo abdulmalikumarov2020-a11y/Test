@@ -16,8 +16,7 @@ jobs:
           gradle-version: 8.10.2
       - name: Build
         run: |
-          unzip -oq MALOY_ESP_Android_Project.zip -d proj
-          cd proj
+          unzip -oq MALOY_ESP_Android_Project_v2.zip -d proj
           cat > app/build.gradle <<'EOF'
           plugins {
               id 'com.android.application'
